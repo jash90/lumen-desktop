@@ -25,8 +25,8 @@ jobs:
     runs-on: ${{ matrix.os }}
     # Secrets have to live at job level — a step's own `env` is not visible to its `if`.
     env:
-      MACOS_CERT_P12: ${{ secrets.MACOS_CERT_P12 }}
-      MACOS_CERT_PASSWORD: ${{ secrets.MACOS_CERT_PASSWORD }}
+      MACOS_CERT_P12: ${{ secrets.APPLE_CERTIFICATE }}
+      MACOS_CERT_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
       APPLE_API_KEY: ${{ secrets.APPLE_API_KEY }}
       APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
       APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}

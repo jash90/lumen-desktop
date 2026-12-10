@@ -168,6 +168,7 @@ real and only skips the tag and the release.
 runners, but only when started by hand (Actions → Release → Run workflow). Run it on a
 `vX.Y.Z` tag to get a **draft** release with the artifacts, which then has to be
 published by hand. It signs and notarizes macOS only when these repository secrets
-exist: `MACOS_CERT_P12`, `MACOS_CERT_PASSWORD`, `APPLE_API_KEY` (base64 `.p8`),
+exist: `APPLE_CERTIFICATE` (base64 `.p12`), `APPLE_CERTIFICATE_PASSWORD`, `APPLE_API_KEY` (base64 `.p8`),
 `APPLE_API_KEY_ID`, `APPLE_API_ISSUER` — `scripts/finalize-macos.sh` falls back to the
-App Store Connect API key when `NOTARY_PROFILE` is not set.
+App Store Connect API key when `NOTARY_PROFILE` is not set. The workflow hands the first two to the job as `MACOS_CERT_P12` and
+`MACOS_CERT_PASSWORD`. The secret names are the same in every repository that signs for macOS.
